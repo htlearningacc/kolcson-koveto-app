@@ -19,3 +19,8 @@ button.return { flex: none; padding: 0 0.75rem; }
 .undo { position: fixed; left: 1rem; right: 1rem; bottom: 5rem; display: flex; gap: 1rem; align-items: center; justify-content: space-between; padding: 0.5rem 1rem; background: #333; color: #fff; border-radius: 0.5rem; }
 .hint { color: #555; }
 button.primary { position: fixed; right: 1rem; bottom: 1rem; padding: 0 1.5rem; background: #2f5d8a; color: #fff; border: 0; border-radius: 2rem; box-shadow: 0 2px 6px rgba(0,0,0,.3); }
+h2 { font-size: 1.1rem; margin: 1.5rem 0 0.25rem; }
+button.action { width: 100%; background: #2f5d8a; color: #fff; border: 0; border-radius: 0.5rem; }
+.confirm { margin: 0.75rem 0; padding: 0.5rem 0.75rem; border: 1px solid #b00020; border-radius: 0.5rem; }
+.confirm .row { justify-content: flex-start; }
+button.danger { background: #b00020; color: #fff; border: 0; border-radius: 0.5rem; padding: 0 1rem; }

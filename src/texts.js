@@ -28,6 +28,47 @@ export const FORM_TEXTS = {
   },
 };
 
+export const BACKUP_TEXTS = {
+  exportTitle: "Mentés fájlba",
+  exportHint: "Az összes kölcsön (a visszaadottak is) egyetlen fájlba kerül. Tedd el biztonságos helyre.",
+  exportButton: "Mentés fájlba",
+  exportDone: (count) => `A mentés elkészült (${count} kölcsön). Nézd meg a letöltések között.`,
+  exportFailed: "A mentés nem sikerült.",
+  fileNamePrefix: "kolcsonkoveto-mentes",
+  importTitle: "Visszaállítás fájlból",
+  importHint: "A visszaállítás az összes jelenlegi adatot lecseréli a fájl tartalmára.",
+  importLabel: "Mentésfájl kiválasztása",
+  readFailed: "A fájl nem olvasható.",
+  confirmQuestion: (current, incoming) =>
+    `Most ${current} kölcsön van az appban, a fájlban ${incoming}. A visszaállítás az összeset lecseréli. Folytatod?`,
+  confirmYes: "Igen, cseréld le",
+  confirmNo: "Mégse",
+  importDone: (count) => `Visszaállítva: ${count} kölcsön.`,
+  importFailed: "A visszaállítás nem sikerült, a régi adatok megmaradtak.",
+  importErrors: {
+    "not-json": "Ez nem mentésfájl (nem olvasható adat)",
+    "bad-format": "Ez nem mentésfájl",
+    "unknown-version": "A mentésfájl verziója ismeretlen",
+    "bad-loan": "A fájl egyik kölcsöne hibás",
+    "duplicate-id": "A fájlban kétszer szerepel ugyanaz a kölcsön",
+    "empty-who": "A fájl egyik kölcsönéből hiányzik, hogy kinek",
+    "empty-what": "A fájl egyik kölcsönéből hiányzik, hogy mit",
+    "bad-loan-date": "A fájl egyik kölcsönének hibás a dátuma",
+    "future-loan-date": "A fájl egyik kölcsönének a dátuma a jövőben van",
+    "bad-returned-date": "A fájl egyik kölcsönének hibás a visszaadás dátuma",
+    "returned-before-loan": "A fájl egyik kölcsöne előbb lett visszaadva, mint kölcsönadva",
+  },
+  importErrorUnknown: "A fájl érvénytelen",
+  importErrorTail: "A meglévő adatok nem változtak.",
+};
+
+/** User-facing text for a failed import check ({ code, index? }); pure, no browser APIs. */
+export function importErrorText({ code, index }) {
+  const base = BACKUP_TEXTS.importErrors[code] ?? BACKUP_TEXTS.importErrorUnknown;
+  const where = index === undefined ? "" : ` (${index + 1}. tétel)`;
+  return `${base}${where}. ${BACKUP_TEXTS.importErrorTail}`;
+}
+
 export const LIST_TEXTS = {
   title: "Kint lévő dolgok",
   newLoan: "Új kölcsön",

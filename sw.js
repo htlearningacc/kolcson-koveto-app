@@ -1,5 +1,5 @@
 // Service worker: precaches the app files; bump CACHE_VERSION on every release.
-const CACHE_VERSION = 6;
+const CACHE_VERSION = 7;
 const CACHE_NAME = `lending-tracker-v${CACHE_VERSION}`;
 const PRECACHE = [
   "./",
@@ -18,6 +18,7 @@ const PRECACHE = [
   "./src/logic/ids.js",
   "./src/logic/loans.js",
   "./src/logic/returns.js",
+  "./src/views/backupScreen.js",
   "./src/views/newLoanForm.js",
   "./src/views/openList.js",
   "./src/views/placeholder.js",

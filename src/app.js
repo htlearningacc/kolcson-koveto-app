@@ -1,9 +1,9 @@
-import { TEXTS, LIST_TEXTS } from "./texts.js";
+import { TEXTS } from "./texts.js";
 import { openDb } from "./storage.js";
 import { renderOpenList } from "./views/openList.js";
 import { renderNewLoanForm } from "./views/newLoanForm.js";
 import { renderReturnedList } from "./views/returnedList.js";
-import { renderPlaceholder } from "./views/placeholder.js";
+import { renderBackupScreen } from "./views/backupScreen.js";
 
 const app = document.getElementById("app");
 
@@ -17,7 +17,7 @@ function go(screen) {
       renderReturnedList(app, { go });
       break;
     case "backup":
-      renderPlaceholder(app, { title: LIST_TEXTS.backupTitle, go });
+      renderBackupScreen(app, { go });
       break;
     default:
       renderOpenList(app, { go });

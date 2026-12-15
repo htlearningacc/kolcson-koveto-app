@@ -13,6 +13,7 @@
  "src/logic/returns.js",
  "src/storage.js",
  "src/texts.js",
+ "src/views/backupScreen.js",
  "src/views/newLoanForm.js",
  "src/views/openList.js",
  "src/views/placeholder.js",
