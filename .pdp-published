@@ -1,0 +1,20 @@
+[
+ "icons/icon-192.png",
+ "icons/icon-512.png",
+ "index.html",
+ "manifest.webmanifest",
+ "src/app.js",
+ "src/logic/dates.js",
+ "src/logic/elapsed.js",
+ "src/logic/ids.js",
+ "src/logic/loans.js",
+ "src/logic/returns.js",
+ "src/storage.js",
+ "src/texts.js",
+ "src/views/newLoanForm.js",
+ "src/views/openList.js",
+ "src/views/placeholder.js",
+ "src/views/returnedList.js",
+ "styles.css",
+ "sw.js"
+]

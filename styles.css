@@ -1,0 +1,21 @@
+:root { font-family: system-ui, sans-serif; color: #1c1c1c; background: #fafafa; }
+body { margin: 0; }
+#app { max-width: 40rem; margin: 0 auto; padding: 1rem; }
+button { min-height: 3rem; min-width: 3rem; font-size: 1rem; }
+.field { margin: 0.75rem 0; }
+label { display: block; font-weight: 600; }
+input { display: block; box-sizing: border-box; width: 100%; min-height: 3rem; font-size: 1rem; padding: 0.5rem; margin-top: 0.25rem; }
+.suggestions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.suggestion { border: 1px solid #2f5d8a; background: #fff; border-radius: 1.5rem; padding: 0 1rem; }
+.error { color: #b00020; margin: 0.25rem 0; min-height: 0; }
+.note { color: #1b6e2d; font-weight: 600; }
+form > button[type="submit"] { width: 100%; margin-top: 1rem; background: #2f5d8a; color: #fff; border: 0; border-radius: 0.5rem; }
+.topnav { display: flex; gap: 0.5rem; justify-content: flex-end; margin-bottom: 0.5rem; }
+.loans { list-style: none; padding: 0; margin: 0 0 5rem; }
+.loans li { padding: 0.75rem 0; border-bottom: 1px solid #ddd; }
+.meta { color: #555; font-size: 0.9rem; }
+.row { display: flex; gap: 0.75rem; align-items: center; justify-content: space-between; }
+button.return { flex: none; padding: 0 0.75rem; }
+.undo { position: fixed; left: 1rem; right: 1rem; bottom: 5rem; display: flex; gap: 1rem; align-items: center; justify-content: space-between; padding: 0.5rem 1rem; background: #333; color: #fff; border-radius: 0.5rem; }
+.hint { color: #555; }
+button.primary { position: fixed; right: 1rem; bottom: 1rem; padding: 0 1.5rem; background: #2f5d8a; color: #fff; border: 0; border-radius: 2rem; box-shadow: 0 2px 6px rgba(0,0,0,.3); }
