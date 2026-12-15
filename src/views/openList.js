@@ -1,9 +1,10 @@
 // First screen: open loans, oldest first, with elapsed time and links to the other screens.
-import { LIST_TEXTS as T, formatElapsed } from "../texts.js";
+import { LIST_TEXTS as T, formatElapsed, formatLastExport } from "../texts.js";
 import { toLocalDateString } from "../logic/dates.js";
 import { elapsedParts, sortOpenLoans } from "../logic/elapsed.js";
+import { exportStatus } from "../logic/exportStatus.js";
 import { markReturned, restoreLoan } from "../logic/returns.js";
-import { listLoans, updateLoan } from "../storage.js";
+import { getMeta, listLoans, updateLoan } from "../storage.js";
 
 export const UNDO_MS = 5000;
 
@@ -27,7 +28,8 @@ export async function renderOpenList(container, { go, justReturned = null }) {
   const newButton = el("button", { type: "button", className: "primary", onclick: () => go("newLoan") }, T.newLoan);
   const body = el("div");
   const message = el("p", { className: "error", role: "alert" });
-  container.replaceChildren(header, el("h1", {}, T.title), message, body, newButton);
+  const exportLine = el("p", { className: "export-status" });
+  container.replaceChildren(header, exportLine, el("h1", {}, T.title), message, body, newButton);
 
   const refresh = (extra = {}) => renderOpenList(container, { go, ...extra });
 
@@ -67,6 +69,18 @@ export async function renderOpenList(container, { go, justReturned = null }) {
     console.error("Could not load loans", err);
     body.append(el("p", { className: "error", role: "alert" }, T.loadFailed));
     return;
+  }
+  // The last-export indicator needs the loan count, so it is filled in once the loans are known.
+  try {
+    const status = exportStatus({
+      lastExportDate: await getMeta("lastExportDate"),
+      loanCount: loans.length,
+      today: toLocalDateString(new Date()),
+    });
+    exportLine.textContent = formatLastExport(status);
+    exportLine.classList.toggle("stale", status.highlighted);
+  } catch (err) {
+    console.error("Could not read the last export date", err);
   }
   const open = sortOpenLoans(loans);
   if (open.length === 0) {

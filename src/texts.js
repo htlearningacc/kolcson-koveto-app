@@ -69,6 +69,12 @@ export function importErrorText({ code, index }) {
   return `${base}${where}. ${BACKUP_TEXTS.importErrorTail}`;
 }
 
+/** Header line about the last export; `status` is { date, highlighted } from logic/exportStatus.js. */
+export function formatLastExport({ date, highlighted }) {
+  const value = date ?? "még nem volt";
+  return `${highlighted ? "⚠ " : ""}Utolsó mentés: ${value}`;
+}
+
 export const LIST_TEXTS = {
   title: "Kint lévő dolgok",
   newLoan: "Új kölcsön",
