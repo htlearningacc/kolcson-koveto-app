@@ -4,6 +4,8 @@
  "index.html",
  "manifest.webmanifest",
  "src/app.js",
+ "src/backup.js",
+ "src/logic/backup.js",
  "src/logic/dates.js",
  "src/logic/elapsed.js",
  "src/logic/ids.js",

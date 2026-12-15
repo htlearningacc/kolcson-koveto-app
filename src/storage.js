@@ -70,6 +70,32 @@ export async function updateLoan(loan) {
   return loan;
 }
 
+/**
+ * Replace every loan with `loans` in ONE transaction: clear, then add each. If anything fails
+ * (a duplicate id, a thrown error) the transaction aborts and the old loans stay untouched.
+ */
+export async function replaceAllLoans(loans) {
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction("loans", "readwrite");
+    tx.oncomplete = () => resolve();
+    tx.onerror = (event) => reject(event.target.error || tx.error);
+    tx.onabort = () => reject(tx.error || new Error("Transaction aborted"));
+    try {
+      const store = tx.objectStore("loans");
+      store.clear();
+      for (const loan of loans) store.add(loan);
+    } catch (err) {
+      try {
+        tx.abort();
+      } catch {
+        // already finished or aborted; the rejection below still reports the cause
+      }
+      reject(err);
+    }
+  });
+}
+
 export function getMeta(key) {
   return request("meta", "readonly", (s) => s.get(key)).then((row) => (row ? row.value : undefined));
 }
